@@ -1,0 +1,14 @@
+// client/src/components/ProtectedRoute.jsx
+import React from "react";
+import { Navigate } from "react-router-dom";
+
+export default function ProtectedRoute({ children }) {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    // 토큰 없으면 로그인 페이지로
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
